@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background-color: #f6f6f6;
+    }
+
+    .register-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 700px;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .register-title {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+
+    .photo-box {
+        border: 2px dashed #ddd;
+        border-radius: 16px;
+        padding: 30px;
+        text-align: center;
+        color: #666;
+        background-color: #fafafa;
+    }
+
+    .strength-bar {
+        height: 6px;
+        background-color: #e5e5e5;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 8px;
+    }
+
+    .strength-fill {
+        height: 100%;
+        width: 0%;
+        background-color: #c58a5c;
+        transition: 0.3s;
+    }
+
+    .register-btn {
+        width: 100%;
+        border: none;
+        border-radius: 999px;
+        padding: 14px;
+        background-color: #b77a4c;
+        color: white;
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    .or-text {
+        text-align: center;
+        margin: 18px 0 8px;
+        color: #888;
+    }
+
+    .alt-text {
+        text-align: center;
+        font-weight: 600;
+        color: #666;
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="register-card">
+        <h2 class="register-title">Register</h2>
+        <p class="register-subtitle">Create your account and complete your profile.</p>
+
+        <form>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" placeholder="Name" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Surname</label>
+                    <input type="text" class="form-control" placeholder="Surname" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control" placeholder="Address" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Profile Photo</label>
+                <div class="photo-box">
+                    <p class="mb-2"><strong>Drop an image here or choose a file</strong></p>
+                    <p class="small text-muted">Recommended: square image, light background, clear face</p>
+                    <input type="file" class="form-control mt-3" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="name@example.com" />
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-md-6">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Password" onkeyup="checkStrength()" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm Password" />
+                </div>
+            </div>
+
+            <label class="form-label">Password strength</label>
+            <div class="strength-bar">
+                <div id="strengthFill" class="strength-fill"></div>
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+
+            <div class="or-text">or</div>
+            <div class="alt-text">Use another service to register</div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function checkStrength() {
+        const password = document.getElementById("password").value;
+        const fill = document.getElementById("strengthFill");
+
+        let strength = 0;
+
+        if (password.length >= 6) strength += 25;
+        if (/[A-Z]/.test(password)) strength += 25;
+        if (/[0-9]/.test(password)) strength += 25;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+
+        fill.style.width = strength + "%";
+    }
+</script>

@@ -1,0 +1,221 @@
+﻿@model List<MyRazorAuthApp.Models.AppUser>
+
+@{
+    ViewData["Title"] = "Registered Users";
+    var carouselImages = ViewBag.CarouselImages as List<string>;
+}
+
+<style>
+    .page-card {
+        background: #fff;
+        border-radius: 18px;
+        padding: 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+        color: #7b4d35;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .count-badge {
+        float: right;
+        background: #f4e8df;
+        color: #7b4d35;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .user-photo {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .avatar-fallback {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #8a6046;
+        color: white;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .gallery-box {
+        border: 2px dashed #ddd;
+        min-height: 150px;
+        border-radius: 18px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #777;
+    }
+
+    .gallery-img {
+        width: 120px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .purple-btn {
+        background: #9b6ee8;
+        color: white;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 26px;
+        font-weight: 600;
+    }
+
+    .carousel-img {
+        height: 300px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="page-card">
+        <h2 class="section-title">
+            Registered Users
+            <span class="count-badge">@Model.Count users</span>
+        </h2>
+
+        <table class="table table-striped table-bordered align-middle text-center">
+            <thead style="background:#7b4d35; color:white;">
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Surname</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(user.ProfilePhotoPath))
+                            {
+                                <img src="~/uploads/@user.ProfilePhotoPath" class="user-photo" />
+                            }
+                            else
+                            {
+                                <span class="avatar-fallback">@user.Name.Substring(0, 1).ToUpper()</span>
+                            }
+                        </td>
+                        <td>@user.Name</td>
+                        <td>@user.Surname</td>
+                        <td>@user.Email</td>
+                        <td>@user.Address</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-card">
+        <h3 class="section-title">
+            JS Method (folder Gallery)
+            <span id="jsImageCount" class="count-badge">0 images</span>
+        </h3>
+
+        <div id="jsGallery" class="gallery-box">
+            No images loaded yet.
+        </div>
+
+        <div class="text-center mt-3">
+            <input type="file" id="jsGalleryInput" multiple accept="image/*" hidden />
+            <button type="button" class="purple-btn" onclick="document.getElementById('jsGalleryInput').click()">
+                Add Gallery
+            </button>
+        </div>
+    </div>
+
+    <div class="page-card">
+        <h3 class="section-title">
+            C# Method (Carousel)
+            <span class="count-badge">
+                @(carouselImages == null ? 0 : carouselImages.Count) images
+            </span>
+        </h3>
+
+        <form asp-controller="Account" asp-action="UploadCarouselImages" method="post" enctype="multipart/form-data" class="mb-3">
+            <input type="file" name="carouselImages" multiple accept="image/*" class="form-control mb-2" />
+            <button type="submit" class="btn btn-primary">Upload Carousel Images</button>
+        </form>
+
+        @if (carouselImages != null && carouselImages.Count > 0)
+        {
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    @for (int i = 0; i < carouselImages.Count; i++)
+                    {
+                        <div class="carousel-item @(i == 0 ? "active" : "")">
+                            <img src="~/carousel/@carouselImages[i]" class="d-block w-100 carousel-img" />
+                        </div>
+                    }
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="gallery-box">
+                No carousel images uploaded yet.
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById("jsGalleryInput");
+    const gallery = document.getElementById("jsGallery");
+    const count = document.getElementById("jsImageCount");
+
+    input.addEventListener("change", function () {
+        gallery.innerHTML = "";
+
+        const files = Array.from(input.files);
+        count.innerText = files.length + " images";
+
+        if (files.length === 0) {
+            gallery.innerHTML = "No images loaded yet.";
+            return;
+        }
+
+        files.forEach(file => {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                const img = document.createElement("img");
+                img.src = e.target.result;
+                img.className = "gallery-img";
+                gallery.appendChild(img);
+            };
+
+            reader.readAsDataURL(file);
+        });
+    });
+</script>

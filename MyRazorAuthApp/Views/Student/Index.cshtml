@@ -1,0 +1,42 @@
+﻿@model List<MyRazorAuthApp.Models.StudentGrade>
+
+@{
+    ViewData["Title"] = "Student Grade Table";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Student Grade Table</h2>
+        <a asp-controller="Student" asp-action="Edit" class="btn btn-primary">
+            Calculate Letter Grades
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Midterm</th>
+                <th>Final</th>
+                <th>Letter Grade</th>
+            </tr>
+        </thead>
+        <tbody class="text-center">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].StudentName</td>
+                    <td>@Model[i].Midterm</td>
+                    <td>@Model[i].Final</td>
+                    <td>@Model[i].LetterGrade</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="alert alert-secondary mt-4">
+        <strong>Calculation:</strong> 40% Midterm + 60% Final
+    </div>
+</div>

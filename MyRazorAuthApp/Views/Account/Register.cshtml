@@ -1,0 +1,90 @@
+﻿@model MyRazorAuthApp.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow rounded-4 p-4">
+                <h2 class="text-center fw-bold">Register</h2>
+                <p class="text-center text-muted">Create your account and complete your profile.</p>
+
+                <form asp-action="Register" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Name" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Surname" class="form-label"></label>
+                            <input asp-for="Surname" class="form-control" placeholder="Surname" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" placeholder="Address" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProfilePhoto" class="form-label">Profile Photo</label>
+                        <input asp-for="ProfilePhoto" type="file" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+                    </div>
+
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" type="password" id="password" class="form-control" onkeyup="checkStrength()" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                        </div>
+                    </div>
+
+                    <label class="form-label">Password strength</label>
+                    <div class="progress mb-3" style="height:8px;">
+                        <div id="strengthFill" class="progress-bar bg-warning" style="width:0%"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Register</button>
+                </form>
+
+                <div class="text-center mt-3">
+                    Already have an account?
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkStrength() {
+        const password = document.getElementById("password").value;
+        const fill = document.getElementById("strengthFill");
+
+        let strength = 0;
+        if (password.length >= 6) strength += 25;
+        if (/[A-Z]/.test(password)) strength += 25;
+        if (/[0-9]/.test(password)) strength += 25;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+
+        fill.style.width = strength + "%";
+    }
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
