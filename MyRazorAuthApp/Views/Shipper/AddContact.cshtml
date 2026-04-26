@@ -1,0 +1,77 @@
+﻿@model MyRazorAuthApp.Models.ContactInfo
+
+@{
+    ViewData["Title"] = "Add Contact Info";
+}
+
+<style>
+    .form-card {
+        max-width: 850px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .form-title {
+        font-weight: 800;
+        color: #2c3e50;
+    }
+
+    .form-subtitle {
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="form-card">
+    <h2 class="form-title">Add Contact Info</h2>
+    <p class="form-subtitle">
+        Add email, website, phone, and address details for the selected shipper.
+    </p>
+
+    <form asp-action="AddContact" method="post">
+        <input type="hidden" asp-for="ShipperId" />
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="example@company.com" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Website</label>
+                <input asp-for="Website" class="form-control" placeholder="www.company.com" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Phone</label>
+                <input asp-for="Phone" class="form-control" placeholder="+90 555 000 00 00" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">City</label>
+                <input asp-for="City" class="form-control" placeholder="Istanbul" />
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label class="form-label fw-bold">Address</label>
+                <input asp-for="Address" class="form-control" placeholder="Full address" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Country</label>
+                <input asp-for="Country" class="form-control" placeholder="Turkey" />
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Postal Code</label>
+                <input asp-for="PostalCode" class="form-control" placeholder="34000" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Contact</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>

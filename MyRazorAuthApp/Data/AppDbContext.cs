@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MyRazorAuthApp.Models;
+using MyRazorAuthApp.Models.Media;
 
 namespace MyRazorAuthApp.Data
 {
@@ -10,5 +11,9 @@ namespace MyRazorAuthApp.Data
         }
 
         public DbSet<AppUser> Users { get; set; }
+        public DbSet<ImageModel> Images { get; set; }
+
+        public DbSet<Shipper> Shippers { get; set; }
+        public DbSet<ContactInfo> ContactInfos { get; set; }
     }
 }

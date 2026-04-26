@@ -1,0 +1,43 @@
+﻿@model MyRazorAuthApp.Models.Shipper
+
+@{
+    ViewData["Title"] = "Add Shipper";
+}
+
+<style>
+    .form-card {
+        max-width: 700px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .form-title {
+        font-weight: 800;
+        color: #2c3e50;
+    }
+
+    .form-subtitle {
+        color: #6c757d;
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="form-card">
+    <h2 class="form-title">Add Shipper</h2>
+    <p class="form-subtitle">
+        Create a new shipper company before adding contact information.
+    </p>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Company Name</label>
+            <input asp-for="CompanyName" class="form-control" placeholder="Example: DHL Express" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Shipper</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>

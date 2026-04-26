@@ -1,0 +1,144 @@
+﻿@model List<MyRazorAuthApp.Models.Shipper>
+
+@{
+    ViewData["Title"] = "Shippers";
+}
+
+<style>
+    .shipper-card {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .page-title {
+        color: #2c3e50;
+        font-weight: 800;
+    }
+
+    .info-text {
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+
+    .contact-box {
+        background: #f8f9fa;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        border-left: 4px solid #0d6efd;
+    }
+
+    .contact-line {
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    .empty-contact {
+        color: #999;
+        font-style: italic;
+    }
+
+    .action-buttons a {
+        margin: 2px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="shipper-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="page-title">Shippers Contact Info</h2>
+                <p class="info-text">
+                    Manage shippers and their contact information.
+                    Soft Delete hides a contact, Hard Delete removes it permanently.
+                </p>
+            </div>
+
+            <a asp-action="Create" class="btn btn-primary">
+                + Add Shipper
+            </a>
+        </div>
+
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th style="width: 20%;">Company Name</th>
+                    <th style="width: 55%;">Contact Information</th>
+                    <th style="width: 25%;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var shipper in Model)
+                {
+                    <tr>
+                        <td class="fw-bold text-center">
+                            @shipper.CompanyName
+                        </td>
+
+                        <td>
+                            @if (shipper.ContactInfos != null && shipper.ContactInfos.Count > 0)
+                            {
+                                @foreach (var contact in shipper.ContactInfos)
+                                {
+                                    <div class="contact-box">
+                                        <div class="contact-line">
+                                            <strong>Email:</strong> @contact.Email
+                                        </div>
+                                        <div class="contact-line">
+                                            <strong>Phone:</strong> @contact.Phone
+                                        </div>
+                                        <div class="contact-line">
+                                            <strong>Website:</strong> @contact.Website
+                                        </div>
+                                        <div class="contact-line">
+                                            <strong>Address:</strong>
+                                            @contact.Address, @contact.City, @contact.Country, @contact.PostalCode
+                                        </div>
+
+                                        <div class="mt-2 action-buttons">
+                                            <a asp-action="EditContact"
+                                                   asp-route-id="@contact.Id"
+                                                   class="btn btn-sm btn-info">
+                                                Edit
+                                            </a>
+
+                                            <a asp-action="SoftDeleteContact"
+                                                   asp-route-id="@contact.Id"
+                                                   class="btn btn-sm btn-warning">
+                                                Soft Delete
+                                            </a>
+
+                                            <a asp-action="HardDeleteContact"
+                                                   asp-route-id="@contact.Id"
+                                                   class="btn btn-sm btn-danger"
+                                                   onclick="return confirm('Are you sure you want to permanently delete this contact?');">
+                                                Hard Delete
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <span class="empty-contact">No contact information added yet.</span>
+                            }
+                        </td>
+
+                        <td class="text-center">
+                            <a asp-action="AddContact"
+                                   asp-route-shipperId="@shipper.Id"
+                                   class="btn btn-sm btn-success">
+                                + Add Contact
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>

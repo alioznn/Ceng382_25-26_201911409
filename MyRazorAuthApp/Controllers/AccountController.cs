@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using MyRazorAuthApp.Data;
 using MyRazorAuthApp.Models;
-
+using MyRazorAuthApp.Models.Media;
 namespace MyRazorAuthApp.Controllers
 {
     public class AccountController : Controller
@@ -104,47 +104,40 @@ namespace MyRazorAuthApp.Controllers
         public IActionResult Users()
         {
             var users = _context.Users.ToList();
+            var images = _context.Images.ToList();
 
-            string carouselFolder = Path.Combine(_environment.WebRootPath, "carousel");
-
-            List<string> carouselImages = new List<string>();
-
-            if (Directory.Exists(carouselFolder))
-            {
-                carouselImages = Directory.GetFiles(carouselFolder)
-                    .Select(file => Path.GetFileName(file))
-                    .ToList();
-            }
-
-            ViewBag.CarouselImages = carouselImages;
+            ViewBag.Images = images;
 
             return View(users);
         }
-
         [HttpPost]
         public IActionResult UploadCarouselImages(List<IFormFile> carouselImages)
         {
-            string uploadsFolder = Path.Combine(_environment.WebRootPath, "carousel");
+            if (carouselImages == null || carouselImages.Count == 0)
+                return RedirectToAction("Users");
 
-            if (!Directory.Exists(uploadsFolder))
-                Directory.CreateDirectory(uploadsFolder);
-
-            if (carouselImages != null && carouselImages.Count > 0)
+            foreach (var file in carouselImages)
             {
-                foreach (var image in carouselImages)
+                if (file.Length > 0)
                 {
-                    if (image.Length > 0)
+                    using (var ms = new MemoryStream())
                     {
-                        string fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
-                        string filePath = Path.Combine(uploadsFolder, fileName);
+                        file.CopyTo(ms);
 
-                        using (var stream = new FileStream(filePath, FileMode.Create))
+                        var image = new ImageModel
                         {
-                            image.CopyTo(stream);
-                        }
+                            FileName = file.FileName,
+                            ContentType = file.ContentType,
+                            Size = file.Length,
+                            Data = ms.ToArray()
+                        };
+
+                        _context.Images.Add(image);
                     }
                 }
             }
+
+            _context.SaveChanges();
 
             return RedirectToAction("Users");
         }
