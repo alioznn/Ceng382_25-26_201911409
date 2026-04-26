@@ -1,4 +1,4 @@
-# CENG 382 Labwork Project
+# CENG 382 Labwork 
 
 This project was developed for CENG 382 labwork using ASP.NET Core MVC, Entity Framework Core, SQL Server, Bootstrap, and JavaScript.
 
