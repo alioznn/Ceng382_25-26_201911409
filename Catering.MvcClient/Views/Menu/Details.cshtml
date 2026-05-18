@@ -1,0 +1,54 @@
+@model MenuItemDetailDto
+@{
+    ViewData["Title"] = Model.Title;
+    var menuPlaceholderUrl = Url.Content("~/images/menu-placeholder.jpg");
+    var detailImgSrc = string.IsNullOrWhiteSpace(Model.ImageUrl) ? menuPlaceholderUrl : Model.ImageUrl!;
+}
+<div class="row">
+    <div class="col-lg-6">
+        <div class="cc-menu-detail-media rounded-4 shadow">
+            <img src="@detailImgSrc"
+                 alt=""
+                 loading="lazy"
+                 decoding="async"
+                 onerror="this.onerror=null;this.src='@menuPlaceholderUrl'" />
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <h1 class="h3">@Model.Title</h1>
+        <p class="cc-muted">@Model.CatererName</p>
+        <p>@Model.Description</p>
+        <p class="cc-price fs-4">@Model.Price.ToString("0.##") ₺</p>
+
+        @if (!Model.IsAvailable)
+        {
+            <div class="alert alert-warning">Currently unavailable.</div>
+        }
+        else
+        {
+            <form asp-controller="Menu" asp-action="AddToCart" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" name="quantity" value="1" min="1" class="form-control" style="max-width:120px" />
+                </div>
+                @foreach (var g in Model.OptionGroups.OrderBy(x => x.DisplayOrder))
+                {
+                    <div class="mb-3">
+                        <div class="fw-semibold">@g.Name <span class="small text-muted">(pick @g.MinSelections–@g.MaxSelections)</span></div>
+                        @foreach (var o in g.Options.OrderBy(x => x.DisplayOrder))
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="selectedMenuItemOptionIds" value="@o.Id" id="opt@(o.Id)" />
+                                <label class="form-check-label" for="opt@(o.Id)">@o.Name @if (o.PriceChange != 0) { <span class="text-muted">(@o.PriceChange.ToString("+0.##;-0.##"))</span> }</label>
+                            </div>
+                        }
+                    </div>
+                }
+                <button type="submit" class="btn btn-cc-accent">Add to cart</button>
+                <a asp-action="Index" class="btn btn-link">Back</a>
+            </form>
+            <p class="small text-muted mt-3">You must be signed in as a customer to add items.</p>
+        }
+    </div>
+</div>

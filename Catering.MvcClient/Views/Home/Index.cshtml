@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+<div class="hero-banner">
+    <h1 class="display-5 fw-bold">CampusCater</h1>
+    <p class="lead mb-0 opacity-90">Order from trusted campus-area restaurants. Browse the menu, build your cart, and checkout with simulated payment.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card cc-stat-card h-100 p-4">
+            <h5 class="fw-semibold">Browse menu</h5>
+            <p class="cc-muted small">Search dishes, filter by distance, and explore caterers.</p>
+            <a class="btn btn-cc-accent" asp-controller="Menu" asp-action="Index">Open menu</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card cc-stat-card h-100 p-4">
+            <h5 class="fw-semibold">Nearby restaurants</h5>
+            <p class="cc-muted small">See caterers within range using your coordinates.</p>
+            <a class="btn btn-outline-secondary" asp-controller="Caterers" asp-action="Nearby">Find nearby</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card cc-stat-card h-100 p-4">
+            <h5 class="fw-semibold">Get started</h5>
+            <p class="cc-muted small">Sign in as a demo customer (<code>elif.demir@example.com</code> / <code>Password123!</code>).</p>
+            <a class="btn btn-outline-dark" asp-controller="Account" asp-action="Login">Sign in</a>
+        </div>
+    </div>
+</div>

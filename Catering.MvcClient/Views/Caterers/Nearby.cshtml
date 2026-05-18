@@ -1,0 +1,100 @@
+@model NearbyViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Nearby caterers";
+    var hasCoords = Model.Latitude.HasValue && Model.Longitude.HasValue;
+    string? mapEmbedSrc = hasCoords
+        ? $"https://www.google.com/maps?q={Model.Latitude!.Value.ToString(CultureInfo.InvariantCulture)},{Model.Longitude!.Value.ToString(CultureInfo.InvariantCulture)}&z=12&output=embed"
+        : null;
+}
+<h1 class="h3 mb-3">Nearby caterers</h1>
+<p class="small text-muted mb-3">Distances are calculated by the backend location service. Map visualization uses Google Maps.</p>
+
+<form method="get" class="mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Latitude</label>
+            <input id="cc-nearby-lat" name="latitude" value="@Model.Latitude" class="form-control" placeholder="e.g. 39.9334" inputmode="decimal" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Longitude</label>
+            <input id="cc-nearby-lng" name="longitude" value="@Model.Longitude" class="form-control" placeholder="e.g. 32.8597" inputmode="decimal" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Max distance (km)</label>
+            <input name="maxDistanceKm" value="@Model.MaxDistanceKm" class="form-control" placeholder="optional" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-cc-accent w-100">Search</button>
+        </div>
+    </div>
+    <div class="row g-2 align-items-center mt-2">
+        <div class="col-auto">
+            <button type="button" id="cc-use-my-location-nearby" class="btn btn-outline-secondary btn-sm">Use My Location</button>
+        </div>
+        <div class="col">
+            <div id="cc-location-status-nearby" class="small text-muted" role="status" aria-live="polite"></div>
+        </div>
+    </div>
+</form>
+
+<div id="cc-nearby-map-card" class="card cc-stat-card mb-4 overflow-hidden @(hasCoords ? "" : "d-none")">
+    <div class="card-header py-2 small fw-semibold">Your location on Google Maps</div>
+    <div class="card-body p-0">
+        <div class="ratio ratio-16x9" style="min-height: 280px;">
+            <iframe id="cc-nearby-map-iframe"
+                    class="border-0"
+                    title="Google Maps"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                    src="@mapEmbedSrc"></iframe>
+        </div>
+    </div>
+</div>
+
+@if (Model.Caterers != null)
+{
+    <div class="row g-3">
+        @foreach (var c in Model.Caterers)
+        {
+            var mapsUrl = $"https://www.google.com/maps?q={c.Latitude.ToString(CultureInfo.InvariantCulture)},{c.Longitude.ToString(CultureInfo.InvariantCulture)}";
+            <div class="col-md-6">
+                <div class="card cc-stat-card p-3 h-100">
+                    <h5 class="fw-semibold">@c.BusinessName</h5>
+                    <p class="small mb-1">@c.AddressLine, @c.City</p>
+                    <p class="small text-muted mb-2">@c.DistanceKm.ToString("0.##") km @(c.DurationText != null ? $"· {c.DurationText}" : "")</p>
+                    <p class="small mb-2">★ @(c.AverageCatererRating?.ToString("0.0") ?? "—") · @c.MenuItemCount menu items</p>
+                    <a class="small" href="@mapsUrl" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/cc-location.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            var latInput = document.getElementById('cc-nearby-lat');
+            var lngInput = document.getElementById('cc-nearby-lng');
+            var mapCard = document.getElementById('cc-nearby-map-card');
+            var mapIframe = document.getElementById('cc-nearby-map-iframe');
+
+            function refreshMap() {
+                var coords = CampusCaterLocation.readLatLng(latInput, lngInput);
+                CampusCaterLocation.showGoogleMapEmbed(mapIframe, mapCard, coords.lat, coords.lng);
+            }
+
+            CampusCaterLocation.initUseMyLocation({
+                button: document.getElementById('cc-use-my-location-nearby'),
+                latInput: latInput,
+                lngInput: lngInput,
+                statusEl: document.getElementById('cc-location-status-nearby'),
+                onSuccess: refreshMap
+            });
+
+            CampusCaterLocation.bindMapFromInputs(latInput, lngInput, mapIframe, mapCard);
+        })();
+    </script>
+}

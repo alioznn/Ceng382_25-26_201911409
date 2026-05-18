@@ -1,0 +1,46 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+<h1 class="h3 mb-3">Checkout</h1>
+<p class="small text-muted">Cart subtotal: <strong>@Model.CartSubtotal.ToString("0.##") ₺</strong></p>
+
+<form asp-action="Index" method="post" class="col-lg-6">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TaxAmount" class="form-label"></label>
+        <input asp-for="TaxAmount" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="TaxAmount" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CheckoutNotes" class="form-label"></label>
+        <textarea asp-for="CheckoutNotes" class="form-control" rows="2"></textarea>
+    </div>
+    <hr />
+    <h2 class="h6">Simulated card</h2>
+    <div class="mb-3">
+        <label asp-for="CardHolderName" class="form-label"></label>
+        <input asp-for="CardHolderName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="CardNumber" class="form-label"></label>
+        <input asp-for="CardNumber" class="form-control" autocomplete="off" />
+    </div>
+    <div class="row">
+        <div class="col-4 mb-3">
+            <label asp-for="ExpiryMonth" class="form-label"></label>
+            <input asp-for="ExpiryMonth" class="form-control" />
+        </div>
+        <div class="col-4 mb-3">
+            <label asp-for="ExpiryYear" class="form-label"></label>
+            <input asp-for="ExpiryYear" class="form-control" />
+        </div>
+        <div class="col-4 mb-3">
+            <label asp-for="Cvv" class="form-label"></label>
+            <input asp-for="Cvv" class="form-control" autocomplete="off" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-cc-accent">Pay &amp; place order</button>
+    <a asp-controller="Cart" asp-action="Index" class="btn btn-link">Back to cart</a>
+</form>

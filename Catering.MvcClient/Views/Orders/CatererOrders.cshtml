@@ -1,0 +1,48 @@
+@model PagedResultDto<OrderDto>?
+@{
+    ViewData["Title"] = "Kitchen orders";
+}
+<h1 class="h3 mb-3">Orders for your restaurant</h1>
+@if (Model == null)
+{
+    <p>Could not load orders.</p>
+}
+else if (Model.Items.Count == 0)
+{
+    <p>No orders yet.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+            <tr><th>ID</th><th>Customer</th><th>Total</th><th>Status</th><th>Update</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var o in Model.Items)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@o.Id">@o.Id</a></td>
+                    <td>@o.CustomerDisplayName</td>
+                    <td>@o.Total.ToString("0.##") ₺</td>
+                    <td>@o.Status</td>
+                    <td style="min-width:240px">
+                        <form asp-action="UpdateStatus" method="post" class="d-flex gap-1 flex-wrap">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="OrderId" value="@o.Id" />
+                            <select name="Status" class="form-select form-select-sm" style="min-width:9rem">
+                                @if (o.Status == OrderStatus.Paid) { <option value="@((int)OrderStatus.Paid)" selected disabled>Paid (select next)</option> }
+                                @if (o.Status == OrderStatus.Confirmed) { <option value="@((int)OrderStatus.Confirmed)" selected>Confirmed</option> } else { <option value="@((int)OrderStatus.Confirmed)">Confirmed</option> }
+                                @if (o.Status == OrderStatus.Preparing) { <option value="@((int)OrderStatus.Preparing)" selected>Preparing</option> } else { <option value="@((int)OrderStatus.Preparing)">Preparing</option> }
+                                @if (o.Status == OrderStatus.Completed) { <option value="@((int)OrderStatus.Completed)" selected>Completed</option> } else { <option value="@((int)OrderStatus.Completed)">Completed</option> }
+                                @if (o.Status == OrderStatus.Cancelled) { <option value="@((int)OrderStatus.Cancelled)" selected>Cancelled</option> } else { <option value="@((int)OrderStatus.Cancelled)">Cancelled</option> }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-cc-accent">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

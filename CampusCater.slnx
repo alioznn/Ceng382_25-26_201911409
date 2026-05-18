@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Catering.WebApi/Catering.WebApi.csproj" />
+  <Project Path="Catering.MvcClient/Catering.MvcClient.csproj" />
+  <Project Path="HttpRequests/HttpRequests.csproj" />
+</Solution>

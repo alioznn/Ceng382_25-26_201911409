@@ -1,0 +1,28 @@
+### CENG 382 Catering API — smoke requests (update ports if launchSettings change)
+
+@baseUrl = https://localhost:7136
+
+### Health check
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### Login (seed admin — password Password123!)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@catering.local",
+  "password": "Password123!"
+}
+
+### Current user (paste JWT from login response into token variable)
+@token = REPLACE_ME
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Role probes (use accounts with matching roles)
+GET {{baseUrl}}/api/auth/admin-test
+Authorization: Bearer {{token}}
+
+### HTTP profile alternative
+# @baseUrl = http://localhost:5284

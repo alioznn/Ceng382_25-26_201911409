@@ -1,0 +1,61 @@
+@model RatingCreateViewModel
+@{
+    ViewData["Title"] = "Rate order";
+    var order = ViewBag.Order as OrderDto;
+}
+<h1 class="h3 mb-3">Rate order #@Model.OrderId</h1>
+@if (order != null)
+{
+    <p class="small cc-muted">@order.CatererBusinessName</p>
+}
+
+<form asp-action="Create" method="post" class="col-lg-6">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="OrderId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="TargetType" class="form-label"></label>
+        <select asp-for="TargetType" class="form-select" id="targetType">
+            <option value="@((int)RatingTargetType.Caterer)">Restaurant</option>
+            <option value="@((int)RatingTargetType.MenuItem)">Specific dish</option>
+        </select>
+    </div>
+    <div class="mb-3" id="menuWrap">
+        <label asp-for="MenuItemId" class="form-label">Menu item</label>
+        <select asp-for="MenuItemId" class="form-select">
+            <option value="">—</option>
+            @if (order != null)
+            {
+                @foreach (var li in order.Items.DistinctBy(x => x.MenuItemId))
+                {
+                    <option value="@li.MenuItemId">@li.MenuItemTitle</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Stars" class="form-label"></label>
+        <input asp-for="Stars" type="range" min="1" max="5" class="form-range" oninput="document.getElementById('starLab').textContent=this.value" />
+        <div><span id="starLab">@Model.Stars</span> / 5</div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <textarea asp-for="Comment" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-cc-accent">Submit rating</button>
+    <a asp-controller="Orders" asp-action="Details" asp-route-id="@Model.OrderId" class="btn btn-link">Cancel</a>
+</form>
+
+@section Scripts {
+<script>
+    (function () {
+        var sel = document.getElementById('targetType');
+        var wrap = document.getElementById('menuWrap');
+        function sync() {
+            wrap.style.display = sel.value === '@(((int)RatingTargetType.MenuItem).ToString())' ? 'block' : 'none';
+        }
+        sel.addEventListener('change', sync);
+        sync();
+    })();
+</script>
+}

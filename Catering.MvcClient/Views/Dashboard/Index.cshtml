@@ -1,0 +1,41 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="h3 mb-4">Dashboard</h1>
+
+@if (Model.Role == UserRole.Admin && Model.Admin != null)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3"><div class="card cc-stat-card p-3"><div class="small text-muted">Users</div><div class="fs-3 fw-bold">@Model.Admin.TotalUsers</div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card cc-stat-card p-3"><div class="small text-muted">Orders</div><div class="fs-3 fw-bold">@Model.Admin.TotalOrders</div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card cc-stat-card p-3"><div class="small text-muted">Menu items</div><div class="fs-3 fw-bold">@Model.Admin.TotalMenuItems</div></div></div>
+        <div class="col-sm-6 col-lg-3"><div class="card cc-stat-card p-3"><div class="small text-muted">Logs</div><div class="fs-3 fw-bold">@Model.Admin.TotalLogs</div></div></div>
+    </div>
+    <p><a class="btn btn-cc-accent" asp-controller="Admin" asp-action="Logs">View system logs</a>
+        <a class="btn btn-outline-secondary" asp-controller="Orders" asp-action="AdminOrders">All orders</a></p>
+}
+
+@if (Model.Role == UserRole.Caterer && Model.Caterer != null)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Restaurant</div><div class="fw-semibold">@Model.Caterer.RestaurantName</div></div></div>
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Orders received</div><div class="fs-3 fw-bold">@Model.Caterer.TotalReceivedOrders</div></div></div>
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Simulated revenue</div><div class="fs-3 fw-bold">@Model.Caterer.SimulatedRevenueFromCompletedOrders.ToString("0.##") ₺</div></div></div>
+    </div>
+    <p><a class="btn btn-cc-accent" asp-controller="Orders" asp-action="CatererOrders">Manage orders</a></p>
+}
+
+@if (Model.Role == UserRole.User && Model.User != null)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Hello</div><div class="fw-semibold">@Model.User.FullName</div></div></div>
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Completed orders</div><div class="fs-3 fw-bold">@Model.User.CompletedPurchases</div></div></div>
+        <div class="col-md-4"><div class="card cc-stat-card p-3"><div class="small text-muted">Total spent (completed)</div><div class="fs-3 fw-bold">@Model.User.TotalAmountSpentCompleted.ToString("0.##") ₺</div></div></div>
+    </div>
+    <p>
+        <a class="btn btn-cc-accent" asp-controller="Menu" asp-action="Index">Browse menu</a>
+        <a class="btn btn-outline-secondary" asp-controller="Orders" asp-action="MyOrders">My orders</a>
+    </p>
+}

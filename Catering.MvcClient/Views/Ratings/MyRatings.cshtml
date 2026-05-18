@@ -1,0 +1,28 @@
+@model IReadOnlyList<RatingDto>?
+@{
+    ViewData["Title"] = "My ratings";
+}
+<h1 class="h3 mb-3">My ratings</h1>
+@if (Model == null || Model.Count == 0)
+{
+    <p>No ratings yet. Complete an order and leave feedback.</p>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var r in Model)
+        {
+            <div class="list-group-item">
+                <div class="d-flex justify-content-between">
+                    <strong>@r.Stars ★</strong>
+                    <span class="small text-muted">@r.CreatedAtUtc.ToLocalTime().ToString("g")</span>
+                </div>
+                <div class="small">Order #@r.OrderId · @r.TargetType @(r.MenuItemTitle != null ? $"· {r.MenuItemTitle}" : $"· {r.CatererBusinessName}")</div>
+                @if (!string.IsNullOrEmpty(r.Comment))
+                {
+                    <div class="mt-2">@r.Comment</div>
+                }
+            </div>
+        }
+    </div>
+}

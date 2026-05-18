@@ -1,0 +1,130 @@
+:root {
+  --cc-bg: #f6f4f0;
+  --cc-nav: #1e3a3a;
+  --cc-nav-accent: #2d5a5a;
+  --cc-accent: #c45c3e;
+  --cc-accent-hover: #a74b32;
+  --cc-card: #ffffff;
+  --cc-muted: #5c6f6f;
+}
+
+html {
+  font-size: 16px;
+}
+
+.cc-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--cc-bg) 0%, #eef1ea 100%);
+  color: #1a221f;
+}
+
+.cc-navbar {
+  background: linear-gradient(90deg, var(--cc-nav) 0%, var(--cc-nav-accent) 100%);
+}
+
+.cc-brand {
+  letter-spacing: 0.04em;
+  color: #fefcf8 !important;
+}
+
+.cc-main {
+  flex: 1;
+}
+
+.cc-footer {
+  background: var(--cc-nav);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-cc-accent {
+  background-color: var(--cc-accent);
+  border-color: var(--cc-accent);
+  color: #fff;
+}
+
+.btn-cc-accent:hover {
+  background-color: var(--cc-accent-hover);
+  border-color: var(--cc-accent-hover);
+  color: #fff;
+}
+
+.cc-card-menu {
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0.35rem 1.2rem rgba(30, 58, 58, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-card-menu:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 58, 58, 0.18);
+}
+
+.cc-menu-card-media {
+  width: 100%;
+  height: 180px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  background: #3a4249;
+}
+
+.cc-menu-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-card-menu .card-body {
+  flex: 1 1 auto;
+}
+
+.cc-menu-detail-media {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background: #3a4249;
+}
+
+.cc-menu-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-stat-card {
+  border-radius: 1rem;
+  border: none;
+  background: var(--cc-card);
+  box-shadow: 0 0.25rem 1rem rgba(30, 58, 58, 0.08);
+}
+
+.cc-price {
+  color: var(--cc-accent);
+  font-weight: 700;
+}
+
+.cc-muted {
+  color: var(--cc-muted);
+}
+
+.hero-banner {
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, var(--cc-nav-accent) 0%, #3d7a6a 100%);
+  color: #fefcf8;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-control:focus {
+  border-color: var(--cc-nav-accent);
+  box-shadow: 0 0 0 0.2rem rgba(45, 90, 90, 0.2);
+}

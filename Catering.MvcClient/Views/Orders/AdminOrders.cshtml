@@ -1,0 +1,33 @@
+@model PagedResultDto<OrderDto>?
+@{
+    ViewData["Title"] = "All orders (admin)";
+}
+<h1 class="h3 mb-3">All orders</h1>
+@if (Model == null)
+{
+    <p>Could not load orders.</p>
+}
+else if (Model.Items.Count == 0)
+{
+    <p>No orders.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm">
+            <thead><tr><th>ID</th><th>Caterer</th><th>Customer</th><th>Status</th><th>Total</th></tr></thead>
+            <tbody>
+            @foreach (var o in Model.Items)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@o.Id">@o.Id</a></td>
+                    <td>@o.CatererBusinessName</td>
+                    <td>@o.CustomerDisplayName</td>
+                    <td>@o.Status</td>
+                    <td>@o.Total.ToString("0.##") ₺</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

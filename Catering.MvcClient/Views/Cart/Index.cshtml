@@ -1,0 +1,63 @@
+@model CartDto?
+@{
+    ViewData["Title"] = "Cart";
+}
+<h1 class="h3 mb-3">Your cart</h1>
+
+@if (Model == null || Model.Items.Count == 0)
+{
+    <p>Your cart is empty. <a asp-controller="Menu" asp-action="Index">Browse the menu</a></p>
+}
+else
+{
+    <p class="small text-muted">Updated @Model.UpdatedAtUtc.ToLocalTime().ToString("g")</p>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Item</th><th>Qty</th><th>Line</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var line in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@line.MenuItemTitle</div>
+                        <div class="small text-muted">@string.Join(", ", line.SelectedOptions.Select(o => o.Name))</div>
+                    </td>
+                    <td style="min-width:200px">
+                        <form asp-action="Update" method="post" class="d-flex flex-column gap-1">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="cartItemId" value="@line.Id" />
+                            <input type="number" name="quantity" value="@line.Quantity" min="1" class="form-control form-control-sm" />
+                            @foreach (var o in line.SelectedOptions)
+                            {
+                                <input type="hidden" name="selectedMenuItemOptionIds" value="@o.MenuItemOptionId" />
+                            }
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Update</button>
+                        </form>
+                    </td>
+                    <td>@line.LineTotal.ToString("0.##") ₺</td>
+                    <td>
+                        <form asp-action="Remove" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="cartItemId" value="@line.Id" />
+                            <button type="submit" class="btn btn-sm btn-link text-danger">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <strong>Subtotal:</strong> @Model.Subtotal.ToString("0.##") ₺
+            <span class="text-muted small">(tax at checkout)</span>
+        </div>
+        <div class="d-flex gap-2">
+            <form asp-action="Clear" method="post" onsubmit="return confirm('Clear cart?');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger btn-sm">Clear cart</button>
+            </form>
+            <a class="btn btn-cc-accent" asp-controller="Checkout" asp-action="Index">Checkout</a>
+        </div>
+    </div>
+}

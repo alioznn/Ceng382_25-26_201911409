@@ -1,0 +1,31 @@
+@model AdminDashboardDto?
+@{
+    ViewData["Title"] = "System logs";
+}
+<h1 class="h3 mb-3">System activity</h1>
+<p class="small text-muted">Latest entries from the admin dashboard feed.</p>
+
+@if (Model == null)
+{
+    <p>Could not load logs.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm">
+            <thead><tr><th>Time (UTC)</th><th>Type</th><th>Message</th><th>Details</th></tr></thead>
+            <tbody>
+            @foreach (var l in Model.LatestSystemLogs)
+            {
+                <tr>
+                    <td class="text-nowrap">@l.CreatedAtUtc.ToString("u")</td>
+                    <td>@l.EventType</td>
+                    <td>@l.Message</td>
+                    <td class="small text-muted">@(l.Details ?? "—")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <p class="small">Total log rows in database: <strong>@Model.TotalLogs</strong></p>
+}

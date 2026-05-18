@@ -1,0 +1,38 @@
+@model OrderDto
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+<h1 class="h3">Order #@Model.Id</h1>
+<p class="cc-muted">@Model.CatererBusinessName · @Model.Status · Payment: @Model.PaymentStatus</p>
+<p>Placed @Model.CreatedAtUtc.ToLocalTime().ToString("g")</p>
+
+<div class="mb-3">
+    <a class="btn btn-sm btn-outline-secondary" asp-action="Receipt" asp-route-id="@Model.Id">Download receipt PDF</a>
+    <a class="btn btn-sm btn-outline-secondary" asp-action="Agreement" asp-route-id="@Model.Id">Download agreement PDF</a>
+    <p class="small text-muted mt-2 mb-0">PDFs are generated in the background after checkout; if a download fails, wait a few seconds and try again.</p>
+    @if (ViewBag.CanRate == true)
+    {
+        <a class="btn btn-sm btn-cc-accent" asp-controller="Ratings" asp-action="Create" asp-route-orderId="@Model.Id">Rate this order</a>
+    }
+</div>
+
+<table class="table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Line</th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Items)
+    {
+        <tr>
+            <td>
+                @i.MenuItemTitle
+                @if (i.SelectedOptions.Count > 0)
+                {
+                    <div class="small text-muted">@string.Join("; ", i.SelectedOptions.Select(o => o.Name))</div>
+                }
+            </td>
+            <td>@i.Quantity</td>
+            <td>@i.LineTotal.ToString("0.##") ₺</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p><strong>Subtotal:</strong> @Model.Subtotal.ToString("0.##") ₺ · <strong>Tax:</strong> @Model.TaxAmount.ToString("0.##") ₺ · <strong>Total:</strong> @Model.Total.ToString("0.##") ₺</p>
